@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Orbitron:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8972A;
+    --gold-light: #E8B84B;
+    --dark-green: #1a2a1f;
+    --darker-green: #0d1a10;
+    --cream: #F2EDD7;
+    --off-white: #E8E0C8;
+    --pixel-border: 4px;
+    --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--darker-green);
+    color: var(--cream);
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--scanline);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--darker-green);
+    border-bottom: 4px solid var(--gold);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .marquee-bar {
+    background: var(--gold);
+    color: var(--darker-green);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .logo-text {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--gold);
+    text-shadow: 2px 2px 0 rgba(200,151,42,0.3);
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--cream);
+    background: transparent;
+    border: 2px solid var(--gold);
+    padding: 5px 8px;
+    cursor: pointer;
+    transition: all 0.1s;
+    text-transform: uppercase;
+    image-rendering: pixelated;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--gold);
+    color: var(--darker-green);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--gold-light);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 40px 16px 30px;
+    position: relative;
+    background: radial-gradient(ellipse at center, rgba(200,151,42,0.08) 0%, transparent 70%);
+    border-bottom: 4px solid var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    animation: blink 1.5s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(28px, 6vw, 52px);
+    color: var(--cream);
+    line-height: 1;
+    text-shadow: 4px 4px 0 var(--gold), 8px 8px 0 rgba(200,151,42,0.3);
+    letter-spacing: 3px;
+  }
+
+  .hero-title-gold {
+    color: var(--gold);
+    display: block;
+    font-size: clamp(36px, 8vw, 68px);
+    text-shadow: 4px 4px 0 #8a6218, 8px 8px 0 rgba(138,98,24,0.4);
+  }
+
+  .hero-verse {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: var(--off-white);
+    max-width: 500px;
+    margin: 16px auto;
+    line-height: 1.5;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    text-align: left;
+  }
+
+  .hero-ref {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--gold);
+    display: block;
+    margin-top: 8px;
+  }
+
+  .pixel-stars {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 16px 0;
+    font-size: 20px;
+  }
+
+  .star { animation: twinkle 2s ease-in-out infinite; color: var(--gold); }
+  .star:nth-child(2) { animation-delay: 0.4s; }
+  .star:nth-child(3) { animation-delay: 0.8s; }
+  .star:nth-child(4) { animation-delay: 1.2s; }
+  @keyframes twinkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.7)} }
+
+  /* PIXEL BOX */
+  .pixel-box {
+    border: 4px solid var(--gold);
+    background: var(--dark-green);
+    position: relative;
+    image-rendering: pixelated;
+  }
+
+  .pixel-box::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px solid rgba(200,151,42,0.2);
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    background: var(--darker-green);
+    padding: 4px 12px;
+    display: inline-block;
+    margin-bottom: 0;
+    border-bottom: 2px solid var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* MAIN GRID */
+  .main-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* COUNTDOWN */
+  .countdown-section {
+    padding: 20px;
+  }
+
+  .countdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .event-date {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--gold-light);
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .count-unit {
+    border: 2px solid var(--gold);
+    background: var(--darker-green);
+    text-align: center;
+    padding: 10px 4px 6px;
+  }
+
+  .count-num {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(24px, 5vw, 40px);
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    text-shadow: 2px 2px 0 rgba(200,151,42,0.4);
+  }
+
+  .count-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: var(--cream);
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .progress-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 28px;
+    background: var(--darker-green);
+    border: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--gold) 0px, var(--gold) 16px,
+      var(--gold-light) 16px, var(--gold-light) 20px
+    );
+    width: 0%;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 4px; height: 100%;
+    background: white;
+    animation: cursor-blink 0.6s step-end infinite;
+  }
+
+  @keyframes cursor-blink { 50% { opacity: 0; } }
+
+  .progress-pct {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--cream);
+    mix-blend-mode: exclusion;
+  }
+
+  /* CALENDAR */
+  .calendar-section { padding: 0; }
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .cal-month {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .cal-nav {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    background: none;
+    border: 2px solid var(--gold);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  .cal-nav:hover { background: var(--gold); color: var(--darker-green); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 12px;
+    gap: 4px;
+  }
+
+  .cal-day-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: var(--gold);
+    text-align: center;
+    padding: 4px 0;
+    letter-spacing: 1px;
+  }
+
+  .cal-day {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    text-align: center;
+    padding: 6px 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--off-white);
+    position: relative;
+  }
+
+  .cal-day:hover { border-color: var(--gold); color: var(--gold); }
+
+  .cal-day.today {
+    background: var(--gold);
+    color: var(--darker-green);
+    font-weight: 900;
+  }
+
+  .cal-day.has-event::after {
+    content: '';
+    display: block;
+    width: 4px; height: 4px;
+    background: var(--gold-light);
+    margin: 2px auto 0;
+    border-radius: 0;
+  }
+
+  .cal-day.has-event.today::after { background: var(--darker-green); }
+
+  .cal-day.empty { color: transparent; cursor: default; }
+  .cal-day.other-month { color: rgba(242,237,215,0.25); }
+
+  .events-list {
+    border-top: 2px solid var(--gold);
+    padding: 12px 16px;
+  }
+
+  .event-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(200,151,42,0.2);
+  }
+
+  .event-dot {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 5px;
+    image-rendering: pixelated;
+  }
+
+  .event-info { flex: 1; }
+
+  .event-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .event-time {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold);
+    display: block;
+    margin-top: 3px;
+  }
+
+  .event-badge {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    padding: 3px 6px;
+    background: var(--gold);
+    color: var(--darker-green);
+    align-self: flex-start;
+    flex-shrink: 0;
+  }
+
+  .event-badge.alert {
+    background: transparent;
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* PLAYLIST */
+  .playlist-section { padding: 16px; }
+
+  .track-list { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+
+  .track-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 2px solid rgba(200,151,42,0.2);
+    background: var(--darker-green);
+    cursor: pointer;
+    transition: all 0.1s;
+  }
+
+  .track-item:hover, .track-item.playing {
+    border-color: var(--gold);
+    background: rgba(200,151,42,0.08);
+  }
+
+  .track-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold);
+    width: 20px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .track-item.playing .track-num {
+    color: var(--gold-light);
+  }
+
+  .track-name {
+    flex: 1;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: var(--cream);
+  }
+
+  .track-artist {
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+    color: rgba(242,237,215,0.5);
+  }
+
+  .track-dur {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .eq-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .eq-bar {
+    width: 3px;
+    background: var(--gold);
+    animation: eq 0.4s ease infinite alternate;
+  }
+
+  .eq-bar:nth-child(1) { animation-duration: 0.3s; }
+  .eq-bar:nth-child(2) { animation-duration: 0.5s; animation-delay: 0.1s; }
+  .eq-bar:nth-child(3) { animation-duration: 0.4s; animation-delay: 0.2s; }
+
+  @keyframes eq {
+    from { height: 2px; }
+    to { height: 16px; }
+  }
+
+  .player-controls {
+    margin-top: 12px;
+    border: 2px solid var(--gold);
+    background: var(--darker-green);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .now-playing-info { flex: 1; min-width: 120px; }
+
+  .np-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 3px;
+    animation: blink 2s step-end infinite;
+  }
+
+  .np-track {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: var(--cream);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ctrl-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    background: none;
+    border: 2px solid var(--gold);
+    width: 32px; height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+  }
+
+  .ctrl-btn:hover { background: var(--gold); color: var(--darker-green); }
+
+  .ctrl-btn.active { background: var(--gold); color: var(--darker-green); }
+
+  /* GALERIA */
+  .gallery-section { padding: 16px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    background: var(--darker-green);
+    border: 2px solid rgba(200,151,42,0.3);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .gallery-item:hover { border-color: var(--gold); }
+
+  .gallery-item .gal-icon {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .gallery-item .gal-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: rgba(242,237,215,0.4);
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .gallery-upload {
+    border-style: dashed;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .gallery-upload .gal-label { color: var(--gold); }
+
+  /* UNIFORME */
+  .uniforme-section { padding: 16px; }
+
+  .uniform-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .uniform-card {
+    background: var(--darker-green);
+    border: 2px solid rgba(200,151,42,0.4);
+    padding: 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .uniform-card::before {
+    content: attr(data-side);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: var(--gold);
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    letter-spacing: 2px;
+  }
+
+  .tshirt-svg {
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    margin: 20px auto 0;
+    display: block;
+  }
+
+  .uniform-info {
+    margin-top: 12px;
+    border: 2px solid var(--gold);
+    padding: 10px;
+    background: rgba(200,151,42,0.04);
+  }
+
+  .uniform-info p {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  .size-grid {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .size-chip {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    padding: 4px 8px;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .size-chip:hover, .size-chip.selected {
+    background: var(--gold);
+    color: var(--darker-green);
+  }
+
+  /* PRESENÇA */
+  .presenca-section { padding: 16px; }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .field-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .field-input {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    background: var(--darker-green);
+    border: 2px solid var(--gold);
+    color: var(--cream);
+    padding: 8px 12px;
+    outline: none;
+    width: 100%;
+  }
+
+  .field-input::placeholder { color: rgba(242,237,215,0.3); }
+
+  .field-input:focus { border-color: var(--gold-light); box-shadow: 0 0 0 2px rgba(200,151,42,0.2); }
+
+  .field-select {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    background: var(--darker-green);
+    border: 2px solid var(--gold);
+    color: var(--cream);
+    padding: 8px 12px;
+    width: 100%;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: var(--cream);
+    border: 2px solid rgba(200,151,42,0.3);
+    padding: 6px 12px;
+    transition: all 0.1s;
+  }
+
+  .radio-option:hover, .radio-option.selected {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .radio-option .radio-dot {
+    width: 10px; height: 10px;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .radio-option.selected .radio-dot::after {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--gold);
+    display: block;
+  }
+
+  .submit-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--darker-green);
+    background: var(--gold);
+    border: 4px solid var(--gold-light);
+    padding: 12px 24px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.1s;
+    image-rendering: pixelated;
+    box-shadow: 4px 4px 0 rgba(200,151,42,0.4);
+  }
+
+  .submit-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(200,151,42,0.5);
+  }
+
+  .submit-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .confirm-count {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    border: 4px solid var(--gold);
+    background: rgba(200,151,42,0.05);
+    margin-top: 16px;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .success-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .success-text {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    border-top: 4px solid var(--gold);
+    padding: 20px 16px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .footer-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: rgba(242,237,215,0.4);
+    line-height: 1.8;
+  }
+
+  /* TABS */
+  .tab-container { display: none; }
+  .tab-container.active { display: block; }
+
+  /* CORNER DECORATIONS */
+  .pixel-corner {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: var(--gold);
+  }
+
+  .pixel-corner.tl { top: -2px; left: -2px; }
+  .pixel-corner.tr { top: -2px; right: -2px; }
+  .pixel-corner.bl { bottom: -2px; left: -2px; }
+  .pixel-corner.br { bottom: -2px; right: -2px; }
+
+  /* SECTION WRAPPER */
+  .section-wrap {
+    position: relative;
+  }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    top: 80px;
+    right: 16px;
+    z-index: 1000;
+    background: var(--gold);
+    color: var(--darker-green);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    padding: 10px 14px;
+    border: 3px solid var(--gold-light);
+    max-width: 250px;
+    display: none;
+    animation: slideIn 0.2s ease;
+    line-height: 1.6;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* PIXEL ART LION (ASCII) */
+  .pixel-lion {
+    font-family: 'VT323', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    white-space: pre;
+    text-align: center;
+    line-height: 1.2;
+    opacity: 0.6;
+    margin: 8px 0;
+  }
+
+  /* FORM GRID */
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .form-grid-2 { grid-template-columns: 1fr; }
+    .uniform-display { grid-template-columns: 1fr; }
+    .countdown-grid { grid-template-columns: repeat(2,1fr); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--darker-green); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* WIDGET SELECTOR DECORATIONS */
+  .widget-icon {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="marquee-bar">
+    <span class="marquee-inner">
+      ✦ CONGRESSO DE JOVENS UMADCEVI 2026 ✦ GERAÇÃO ELEITA ✦ 19 & 20 SET ✦ AD MINISTÉRIO MADUREIRA ✦ VICENTINÓPOLIS-GO ✦ 1 PEDRO 2:9 ✦ ESCOLHIDOS. SEPARADOS. CONSAGRADOS. ENVIADOS. ✦ CONGRESSO DE JOVENS UMADCEVI 2026 ✦ GERAÇÃO ELEITA ✦
+    </span>
+  </div>
+  <div class="nav-bar">
+    <div class="logo-text">UMADCEVI<br><span style="font-size:8px;color:var(--cream);font-weight:400">2026</span></div>
+    <nav class="nav-links">
+      <button class="nav-btn active" onclick="showTab('countdown')"><span class="widget-icon"></span>CONTAGEM</button>
+      <button class="nav-btn" onclick="showTab('calendar')"><span class="widget-icon"></span>AGENDA</button>
+      <button class="nav-btn" onclick="showTab('playlist')"><span class="widget-icon"></span>PLAYLIST</button>
+      <button class="nav-btn" onclick="showTab('gallery')"><span class="widget-icon"></span>FOTOS</button>
+      <button class="nav-btn" onclick="showTab('uniform')"><span class="widget-icon"></span>UNIFORME</button>
+      <button class="nav-btn" onclick="showTab('presenca')"><span class="widget-icon"></span>PRESENÇA</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-subtitle">✦ CONGRESSO DE JOVENS 2026 ✦</div>
+  <h1 class="hero-title">
+    GERAÇÃO
+    <span class="hero-title-gold">ELEITA</span>
+  </h1>
+  <div class="pixel-stars">
+    <span class="star">✦</span>
+    <span class="star">★</span>
+    <span class="star">✦</span>
+    <span class="star">★</span>
+  </div>
+  <blockquote class="hero-verse">
+    Vós, porém, sois geração eleita, sacerdócio real, nação santa, povo exclusivo de Deus, para anunciar as grandezas daquele que vos chamou das trevas para a sua maravilhosa luz.
+    <span class="hero-ref">— 1 PEDRO 2:9</span>
+  </blockquote>
+</section>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- COUNTDOWN TAB -->
+  <div class="tab-container active section-wrap" id="tab-countdown">
+    <div class="pixel-box countdown-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <div class="countdown-header">
+        <span class="section-title">⬛ CONTAGEM REGRESSIVA</span>
+        <span class="event-date" id="event-date-display">19.09.2026</span>
+      </div>
+      <div class="countdown-grid">
+        <div class="count-unit">
+          <span class="count-num" id="cd-days">--</span>
+          <span class="count-label">DIAS</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="cd-hours">--</span>
+          <span class="count-label">HORAS</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="cd-mins">--</span>
+          <span class="count-label">MINUTOS</span>
+        </div>
+        <div class="count-unit">
+          <span class="count-num" id="cd-secs">--</span>
+          <span class="count-label">SEGS</span>
+        </div>
+      </div>
+      <div class="progress-label">
+        <span>LOADING... GERAÇÃO ELEITA</span>
+        <span id="pct-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill"></div>
+        <span class="progress-pct" id="pct-display">0%</span>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;font-family:'Press Start 2P',monospace;font-size:6px;color:rgba(242,237,215,0.4);">
+        <span>01.JAN.2026</span>
+        <span>19.SET.2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDAR TAB -->
+  <div class="tab-container section-wrap" id="tab-calendar">
+    <div class="pixel-box calendar-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <div class="cal-header">
+        <button class="cal-nav" onclick="prevMonth()">◀</button>
+        <span class="cal-month" id="cal-month-label">SETEMBRO 2026</span>
+        <button class="cal-nav" onclick="nextMonth()">▶</button>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-day-name">DOM</div>
+        <div class="cal-day-name">SEG</div>
+        <div class="cal-day-name">TER</div>
+        <div class="cal-day-name">QUA</div>
+        <div class="cal-day-name">QUI</div>
+        <div class="cal-day-name">SEX</div>
+        <div class="cal-day-name">SÁB</div>
+      </div>
+      <div class="events-list" id="events-list">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYLIST TAB -->
+  <div class="tab-container section-wrap" id="tab-playlist">
+    <div class="pixel-box playlist-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <span class="section-title">⬛ PLAYLIST DO CONGRESSO</span>
+      <div class="track-list" id="track-list"></div>
+      <div class="player-controls">
+        <div class="now-playing-info">
+          <span class="np-label">▶ TOCANDO AGORA</span>
+          <span class="np-track" id="np-track">Selecione uma música</span>
+        </div>
+        <div class="ctrl-btns">
+          <button class="ctrl-btn" onclick="prevTrack()" title="Anterior">◀◀</button>
+          <button class="ctrl-btn active" id="play-btn" onclick="togglePlay()">▶</button>
+          <button class="ctrl-btn" onclick="nextTrack()" title="Próxima">▶▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY TAB -->
+  <div class="tab-container section-wrap" id="tab-gallery">
+    <div class="pixel-box gallery-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span class="section-title">⬛ MÍDIA & FOTOS</span>
+        <button class="nav-btn" onclick="addPhoto()" style="font-size:6px;">+ ENVIAR FOTO</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item gallery-upload" onclick="addPhoto()">
+          <div class="gal-icon">📁</div>
+          <div class="gal-label">ENVIAR FOTO</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-family:'Press Start 2P',monospace;font-size:6px;color:rgba(242,237,215,0.3);text-align:center;">
+        ▪ FOTOS DO CONGRESSO SERÃO EXIBIDAS AQUI ▪
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFORM TAB -->
+  <div class="tab-container section-wrap" id="tab-uniform">
+    <div class="pixel-box uniforme-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <span class="section-title">⬛ UNIFORME OFICIAL</span>
+      <div class="uniform-display">
+        <div class="uniform-card" data-side="FRENTE">
+          <svg class="tshirt-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 20 L10 45 L25 55 L25 125 L115 125 L115 55 L130 45 L105 20 L90 30 Q70 40 50 30 Z" fill="#1a2a1f" stroke="#C8972A" stroke-width="2"/>
+            <path d="M50 30 Q70 15 90 30" fill="none" stroke="#C8972A" stroke-width="1.5"/>
+            <text x="70" y="68" text-anchor="middle" font-family="'Orbitron',sans-serif" font-weight="900" font-size="10" fill="#F2EDD7">GERAÇÃO</text>
+            <text x="70" y="82" text-anchor="middle" font-family="'Orbitron',sans-serif" font-weight="900" font-size="14" fill="#C8972A">ELEITA</text>
+            <text x="70" y="96" text-anchor="middle" font-family="monospace" font-size="6" fill="rgba(242,237,215,0.5)">1 PEDRO 2:9</text>
+            <circle cx="70" cy="108" r="6" fill="none" stroke="#C8972A" stroke-width="1.5"/>
+            <text x="70" y="111" text-anchor="middle" font-size="6" fill="#C8972A">✦</text>
+          </svg>
+        </div>
+        <div class="uniform-card" data-side="COSTAS">
+          <svg class="tshirt-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 20 L10 45 L25 55 L25 125 L115 125 L115 55 L130 45 L105 20 L90 30 Q70 40 50 30 Z" fill="#1a2a1f" stroke="#C8972A" stroke-width="2"/>
+            <text x="70" y="58" text-anchor="middle" font-family="'Orbitron',sans-serif" font-weight="900" font-size="12" fill="rgba(242,237,215,0.7)">GERAÇÃO</text>
+            <text x="70" y="80" text-anchor="middle" font-family="'Orbitron',sans-serif" font-weight="900" font-size="18" fill="#C8972A">ELEITA</text>
+            <text x="70" y="92" text-anchor="middle" font-size="6" fill="rgba(242,237,215,0.4)">ESCOLHIDOS. SEPARADOS.</text>
+            <text x="70" y="102" text-anchor="middle" font-size="6" fill="rgba(242,237,215,0.4)">CONSAGRADOS. ENVIADOS.</text>
+            <rect x="42" y="108" width="56" height="12" fill="#C8972A" rx="0"/>
+            <text x="70" y="117" text-anchor="middle" font-size="6" fill="#0d1a10" font-weight="bold">UMADCEVI 2026</text>
+          </svg>
+        </div>
+      </div>
+      <div class="uniform-info">
+        <p>🎽 Camiseta oficial do Congresso de Jovens UMADCEVI 2026</p>
+        <p style="margin-top:6px;color:var(--gold);">Cor: Verde Musgo Escuro | Material: 100% Algodão</p>
+        <p style="margin-top:4px;font-size:14px;color:rgba(242,237,215,0.6);">Impressão em silk-screen dourado — frente e costas</p>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="field-label" style="margin-bottom:6px;">SELECIONAR TAMANHO:</div>
+        <div class="size-grid" id="size-grid">
+          <button class="size-chip" onclick="selectSize(this)">PP</button>
+          <button class="size-chip" onclick="selectSize(this)">P</button>
+          <button class="size-chip selected" onclick="selectSize(this)">M</button>
+          <button class="size-chip" onclick="selectSize(this)">G</button>
+          <button class="size-chip" onclick="selectSize(this)">GG</button>
+          <button class="size-chip" onclick="selectSize(this)">XGG</button>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-family:'Press Start 2P',monospace;font-size:6px;color:var(--gold);line-height:2;">
+        <div>▸ PREÇO: R$ 65,00</div>
+        <div>▸ PEDIDOS ATÉ: 15 AGO 2026</div>
+        <div>▸ ENTREGA: NA INSCRIÇÃO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESENÇA TAB -->
+  <div class="tab-container section-wrap" id="tab-presenca">
+    <div class="pixel-box presenca-section">
+      <div class="pixel-corner tl"></div><div class="pixel-corner tr"></div>
+      <div class="pixel-corner bl"></div><div class="pixel-corner br"></div>
+      <span class="section-title">⬛ CONFIRMAR PRESENÇA</span>
+      <div class="confirm-count" style="margin-top:12px;" id="confirm-count">✦ 47 CONFIRMADOS ✦</div>
+      <div id="presenca-form">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label class="field-label">NOME COMPLETO</label>
+            <input type="text" class="field-input" id="f-nome" placeholder="Seu nome">
+          </div>
+          <div class="form-field">
+            <label class="field-label">IDADE</label>
+            <input type="number" class="field-input" id="f-idade" placeholder="00" min="1" max="99">
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="field-label">WHATSAPP</label>
+          <input type="tel" class="field-input" id="f-tel" placeholder="(62) 9 9999-9999">
+        </div>
+        <div class="form-field">
+          <label class="field-label">IGREJA / CONGREGAÇÃO</label>
+          <input type="text" class="field-input" id="f-igreja" placeholder="Nome da sua igreja">
+        </div>
+        <div class="form-field">
+          <label class="field-label">VOCÊ IRÁ:</label>
+          <div class="radio-group" id="radio-dias">
+            <div class="radio-option" onclick="selectRadio(this,'dias')">
+              <div class="radio-dot"></div>
+              Dia 19 (Sáb)
+            </div>
+            <div class="radio-option" onclick="selectRadio(this,'dias')">
+              <div class="radio-dot"></div>
+              Dia 20 (Dom)
+            </div>
+            <div class="radio-option selected" onclick="selectRadio(this,'dias')">
+              <div class="radio-dot"></div>
+              Ambos os dias
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="field-label">TAMANHO DA CAMISETA:</label>
+          <select class="field-select" id="f-tamanho">
+            <option value="">Selecione...</option>
+            <option>PP</option><option>P</option><option>M</option>
+            <option>G</option><option>GG</option><option>XGG</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="field-label">NECESSIDADE ESPECIAL?</label>
+          <div class="radio-group" id="radio-necess">
+            <div class="radio-option selected" onclick="selectRadio(this,'necess')">
+              <div class="radio-dot"></div>
+              Não
+            </div>
+            <div class="radio-option" onclick="selectRadio(this,'necess')">
+              <div class="radio-dot"></div>
+              Sim
+            </div>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">
+          ▸▸ CONFIRMAR PRESENÇA ◀◀
+        </button>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <span class="success-icon">✦</span>
+        <div class="success-title">PRESENÇA CONFIRMADA!</div>
+        <p class="success-text" id="success-name-msg">Você foi adicionado à lista de confirmados.<br>Até o congresso, escolhido!</p>
+        <div style="margin-top:16px;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--gold);line-height:2;">
+          <div>19 & 20 SETEMBRO 2026</div>
+          <div>AD MINISTÉRIO MADUREIRA</div>
+          <div>VICENTINÓPOLIS - GO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo">UMADCEVI ✦ 2026</div>
+  <div class="footer-text">
+    CONGRESSO DE JOVENS ▪ GERAÇÃO ELEITA<br>
+    AD MINISTÉRIO MADUREIRA ▪ VICENTINÓPOLIS-GO<br>
+    19 & 20 DE SETEMBRO DE 2026
+  </div>
+  <div style="margin-top:16px;display:flex;justify-content:center;gap:20px;">
+    <span class="star" style="font-size:16px;">✦</span>
+    <span class="star" style="font-size:16px;animation-delay:0.5s">✦</span>
+    <span class="star" style="font-size:16px;animation-delay:1s">✦</span>
+  </div>
+</footer>
+
+<script>
+// ===== TABS =====
+function showTab(name) {
+  document.querySelectorAll('.tab-container').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ===== COUNTDOWN =====
+const eventDate = new Date('2026-09-19T08:00:00');
+const startDate = new Date('2026-01-01T00:00:00');
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = eventDate - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    document.getElementById('prog-fill').style.width = '100%';
+    document.getElementById('pct-display').textContent = '100%';
+    document.getElementById('pct-label').textContent = '100%';
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const secs = Math.floor((diff % (1000*60)) / 1000);
+
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+
+  const total = eventDate - startDate;
+  const elapsed = now - startDate;
+  const pct = Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('pct-display').textContent = pct + '%';
+  document.getElementById('pct-label').textContent = pct + '%';
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== CALENDAR =====
+const events = {
+  '2026-08-15': [{name:'PRAZO INSCRIÇÃO CAMISETA', time:'ATÉ 23:59', badge:'AVISO', alert:true}],
+  '2026-09-01': [{name:'DIVULGAÇÃO PROGRAMAÇÃO', time:'12:00', badge:'INFO'}],
+  '2026-09-10': [{name:'ÚLTIMO DIA INSCRIÇÕES', time:'ATÉ 23:59', badge:'URGENTE', alert:true}],
+  '2026-09-19': [{name:'CONGRESSO - DIA 1', time:'08:00 → 22:00', badge:'EVENTO'}, {name:'ABERTURA + LOUVOR', time:'19:00', badge:'PROG'}],
+  '2026-09-20': [{name:'CONGRESSO - DIA 2', time:'08:00 → 18:00', badge:'EVENTO'}, {name:'CULTO DE ENCERRAMENTO', time:'15:00', badge:'PROG'}],
+};
+
+let curYear = 2026, curMonth = 8;
+const monthNames = ['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent = monthNames[curMonth] + ' ' + curYear;
+  const grid = document.getElementById('cal-grid');
+  const headers = Array.from(grid.querySelectorAll('.cal-day-name'));
+  grid.innerHTML = '';
+  headers.forEach(h => grid.appendChild(h));
+
+  const firstDay = new Date(curYear, curMonth, 1).getDay();
+  const daysInMonth = new Date(curYear, curMonth+1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day empty';
+    d.textContent = '.';
+    grid.appendChild(d);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = document.createElement('div');
+    const dateKey = curYear + '-' + String(curMonth+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    d.className = 'cal-day';
+    if (today.getFullYear()===curYear && today.getMonth()===curMonth && today.getDate()===day) d.classList.add('today');
+    if (events[dateKey]) d.classList.add('has-event');
+    d.textContent = day;
+    d.onclick = () => showEvents(dateKey, day);
+    grid.appendChild(d);
+  }
+
+  renderEventsList();
+}
+
+function renderEventsList() {
+  const list = document.getElementById('events-list');
+  list.innerHTML = '';
+  const allEvents = [];
+  Object.entries(events).forEach(([date, evts]) => {
+    if (date.startsWith(curYear + '-' + String(curMonth+1).padStart(2,'0'))) {
+      evts.forEach(e => allEvents.push({...e, date}));
+    }
+  });
+  if (allEvents.length === 0) {
+    list.innerHTML = '<div style="font-family:VT323,monospace;font-size:16px;color:rgba(242,237,215,0.4);padding:8px 0;">Sem eventos este mês</div>';
+    return;
+  }
+  allEvents.forEach(ev => {
+    const item = document.createElement('div');
+    item.className = 'event-item';
+    const day = ev.date.split('-')[2];
+    item.innerHTML = `
+      <div class="event-dot"></div>
+      <div class="event-info">
+        <div class="event-name">${ev.name}</div>
+        <span class="event-time">DIA ${day} ▪ ${ev.time}</span>
+      </div>
+      <div class="event-badge ${ev.alert?'alert':''}">${ev.badge||'INFO'}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function showEvents(dateKey, day) {
+  if (events[dateKey]) {
+    showNotification('DIA ' + day + ':\n' + events[dateKey].map(e=>e.name).join('\n'));
+  }
+}
+
+function prevMonth() { curMonth--; if(curMonth<0){curMonth=11;curYear--;} renderCalendar(); }
+function nextMonth() { curMonth++; if(curMonth>11){curMonth=0;curYear++;} renderCalendar(); }
+
+renderCalendar();
+
+// ===== PLAYLIST =====
+const tracks = [
+  {name:'Deus está aqui', artist:'Adhemar de Campos', dur:'4:12'},
+  {name:'Teu Santo Nome', artist:'Nívea Soares', dur:'5:38'},
+  {name:'Até o Fim', artist:'Fernandinho', dur:'4:55'},
+  {name:'Geração Escolhida', artist:'UMADCEVI BAND', dur:'3:47'},
+  {name:'Rei dos Reis', artist:'Soraya Moraes', dur:'6:10'},
+  {name:'Creio', artist:'Fernandinho', dur:'5:02'},
+  {name:'Oceanos', artist:'Hillsong Worship', dur:'8:24'},
+  {name:'Lugar Secreto', artist:'Gabriela Rocha', dur:'4:33'},
+  {name:'Me Atraiu', artist:'Leonardo Gonçalves', dur:'5:15'},
+  {name:'Majestade', artist:'Eli Soares', dur:'4:48'},
+];
+
+let currentTrack = 0;
+let isPlaying = false;
+
+function renderTracks() {
+  const list = document.getElementById('track-list');
+  list.innerHTML = '';
+  tracks.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = 'track-item' + (i===currentTrack && isPlaying ? ' playing' : '');
+    item.id = 'track-' + i;
+    item.onclick = () => playTrack(i);
+    item.innerHTML = `
+      <div class="track-num">${String(i+1).padStart(2,'0')}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="track-name">${t.name}</div>
+        <div class="track-artist">${t.artist}</div>
+      </div>
+      <div class="track-dur">${t.dur}</div>
+      ${i===currentTrack && isPlaying ? '<div class="eq-bars"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div>' : ''}
+    `;
+    list.appendChild(item);
+  });
+}
+
+function playTrack(i) {
+  currentTrack = i;
+  isPlaying = true;
+  document.getElementById('np-track').textContent = tracks[i].name + ' — ' + tracks[i].artist;
+  document.getElementById('play-btn').textContent = '⏸';
+  renderTracks();
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  document.getElementById('play-btn').textContent = isPlaying ? '⏸' : '▶';
+  if (isPlaying) {
+    document.getElementById('np-track').textContent = tracks[currentTrack].name + ' — ' + tracks[currentTrack].artist;
+  }
+  renderTracks();
+}
+
+function prevTrack() { currentTrack = (currentTrack - 1 + tracks.length) % tracks.length; if(isPlaying) playTrack(currentTrack); else { currentTrack = currentTrack; renderTracks(); } }
+function nextTrack() { currentTrack = (currentTrack + 1) % tracks.length; if(isPlaying) playTrack(currentTrack); else { renderTracks(); } }
+
+renderTracks();
+
+// ===== GALLERY =====
+const samplePhotos = [
+  {icon:'📸', label:'CONGRESSO 2024'},
+  {icon:'🙏', label:'MOMENTO DE ORAÇÃO'},
+  {icon:'🎵', label:'LOUVOR E ADORAÇÃO'},
+  {icon:'✦', label:'GERAÇÃO ELEITA'},
+  {icon:'🏆', label:'PREMIAÇÃO'},
+  {icon:'🌟', label:'TESTEMUNHOS'},
+  {icon:'📖', label:'PALAVRA'},
+  {icon:'🔥', label:'AVIVAMENTO'},
+];
+
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = `<div class="gallery-item gallery-upload" onclick="addPhoto()">
+    <div class="gal-icon">📁</div>
+    <div class="gal-label">ENVIAR FOTO</div>
+  </div>`;
+  samplePhotos.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `<div class="gal-icon">${p.icon}</div><div class="gal-label">${p.label}</div>`;
+    item.onclick = () => showNotification('📸 ' + p.label + '\nFoto do arquivo do congresso');
+    grid.appendChild(item);
+  });
+}
+
+function addPhoto() {
+  const emojis = ['🤲','✝️','🎶','⭐','🕊️','🌿','🦁','💫'];
+  const labels = ['MINHA FOTO','MEMÓRIA','CONGRESSO','GERAÇÃO ELEITA'];
+  samplePhotos.push({
+    icon: emojis[Math.floor(Math.random()*emojis.length)],
+    label: labels[Math.floor(Math.random()*labels.length)]
+  });
+  renderGallery();
+  showNotification('📁 FOTO ENVIADA!\nAdicionada à galeria do congresso');
+}
+
+renderGallery();
+
+// ===== UNIFORM =====
+function selectSize(btn) {
+  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+  btn.classList.add('selected');
+  showNotification('TAMANHO ' + btn.textContent + ' SELECIONADO\nLembre de confirmar na inscrição!');
+}
+
+// ===== PRESENCE FORM =====
+let confirmCount = 47;
+
+function selectRadio(el, group) {
+  document.querySelectorAll('#radio-' + group + ' .radio-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitForm() {
+  const nome = document.getElementById('f-nome').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const idade = document.getElementById('f-idade').value.trim();
+  const igreja = document.getElementById('f-igreja').value.trim();
+
+  if (!nome) { showNotification('⚠ CAMPO OBRIGATÓRIO\nPreencha seu nome!'); return; }
+  if (!tel) { showNotification('⚠ CAMPO OBRIGATÓRIO\nPreencha seu WhatsApp!'); return; }
+
+  confirmCount++;
+  document.getElementById('confirm-count').textContent = '✦ ' + confirmCount + ' CONFIRMADOS ✦';
+  document.getElementById('presenca-form').style.display = 'none';
+  document.getElementById('success-name-msg').innerHTML = `<strong style="color:var(--gold)">${nome}</strong>, você foi adicionado à lista de confirmados!<br><br>Até o congresso, escolhido!`;
+  document.getElementById('success-msg').classList.add('show');
+}
+
+// ===== NOTIFICATION =====
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.style.display = 'block';
+  clearTimeout(n._timer);
+  n._timer = setTimeout(() => { n.style.display = 'none'; }, 3500);
+}
+
+// trigger progress bar animation on load
+setTimeout(() => { updateCountdown(); }, 100);
+</script>
+</body>
+</html>
